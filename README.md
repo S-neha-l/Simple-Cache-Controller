@@ -28,22 +28,22 @@ actually cost in hardware.
 
 Each folder has the design + its testbench. Compile both files together:
 
-`iverilog -Wall -g2012 -o a.out cache.v cache_tb.v
-vvp a.out`
+```iverilog -Wall -g2012 -o a.out cache.v cache_tb.v
+vvp a.out```
 
 (swap in sram_cache.v sram_cache_tb.v for the SRAM version)
 
 ## What I tested
 
-`
+```
 READ  0x00000000  -> miss (compulsory), goes through Allocate
 READ  0x00000004  -> hit
 WRITE 0x00000008 <- 0xC0FFEE00   -> hit, sets dirty bit
 READ  0x00000008  -> hit, reads back 0xC0FFEE00 correctly
 READ  0x00040000  -> different tag, same index, old block dirty
                       -> Write-Back then Allocate
-`
+```
 
-Ran this against both versions and got the same output from each —
+Ran this against both versions and got the same output from each
 confirms the SRAM version isn't just faster/slower but actually
 behaves the same way.
