@@ -64,7 +64,7 @@ module tb_cache_fsm;
         do_request(1'b0, 32'h0000_0004, 32'h0000_0000);
 
         // 3) Write to same line -> hit, sets dirty
-        do_request(1'b1, 32'h0000_0008, 32'hDEAD_BEEF);
+        do_request(1'b1, 32'h0000_0008, 32'hC0FF_EE00);
 
         // 4) Read back the word just written -> hit
         do_request(1'b0, 32'h0000_0008, 32'h0000_0000);
