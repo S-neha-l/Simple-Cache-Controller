@@ -8,11 +8,11 @@ Compare Tag.
 
 There are two versions in here:
 
-- **behavioral/cache_fsm.v** : tag/valid/dirty/data arrays are read
+- **behavioral/cache.v** : tag/valid/dirty/data arrays are read
   combinationally, so a hit or miss is known the same cycle the request
   comes in. This is basically the book's abstraction as-is, and it's
   the simpler one to read and simulate.
-- **sram/sram_cache_fsm.v** : same FSM, but the storage is modelled as
+- **sram/sram_cache.v** : same FSM, but the storage is modelled as
   real synchronous single-port SRAMs (1-cycle read latency), which is
   closer to how this would actually get synthesised. Because of that
   extra latency it needs two more states (`TAG_LOOKUP` before compare,
