@@ -58,7 +58,7 @@ module tb_sram_cache_fsm;
 
         do_request(1'b0, 32'h0000_0000, 32'h0000_0000); // compulsory miss
         do_request(1'b0, 32'h0000_0004, 32'h0000_0000); // hit
-        do_request(1'b1, 32'h0000_0008, 32'hDEAD_BEEF); // write hit, sets dirty
+        do_request(1'b1, 32'h0000_0008, 32'hC0FF_EE00); // write hit, sets dirty
         do_request(1'b0, 32'h0000_0008, 32'h0000_0000); // read back
         do_request(1'b0, 32'h0004_0000, 32'h0000_0000); // dirty miss: WB + Allocate
 
